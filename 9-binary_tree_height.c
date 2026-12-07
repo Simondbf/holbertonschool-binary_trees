@@ -27,6 +27,6 @@ size_t binary_tree_height(const binary_tree_t *tree)
 	if (count_left > count_right)
 		return (count_left);
 
-	if (count_left == count_right) /*pas nécessaire*/
-		return (count_left); /*possible vu que les 2 sont égaux*/
+	/*pas nécessaire → if (count_left == count_right) */
+	return (count_left); /*possible vu que les 2 sont égaux*/
 }
