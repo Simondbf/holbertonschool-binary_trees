@@ -17,8 +17,8 @@ size_t binary_tree_leaves(const binary_tree_t *tree)
 	if (tree->left == 0 && tree->right == 0)
 		return (1);
 
-		count_left = binary_tree_leaves(tree->left);
-		count_right = binary_tree_leaves(tree->right);
+	count_left = binary_tree_leaves(tree->left);
+	count_right = binary_tree_leaves(tree->right);
 
 	return (count_left + count_right);
 }
