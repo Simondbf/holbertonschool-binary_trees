@@ -11,23 +11,10 @@ binary_tree_t *binary_tree_uncle(binary_tree_t *node)
 	if (node == NULL || node->parent == NULL || node->parent->parent == NULL)
 		return (NULL);
 
-	if ((node->parent->parent->left != NULL
-		&& node->parent->parent->left->left == node)
-		|| (node->parent->parent->left != NULL
-			&& node->parent->parent->left->right == node))
-	{
-		if (node->parent->parent->right != NULL)
-			return (node->parent->parent->right);
-	}
+	/* Si le parent est à gauche du grand-parent, l'oncle est à droite */
+	if (node->parent->parent->left == node->parent)
+		return (node->parent->parent->right);
 
-	if ((node->parent->parent->right != NULL
-		&& node->parent->parent->right->right == node)
-		|| (node->parent->parent->right != NULL
-			&& node->parent->parent->right->left == node))
-	{
-		if (node->parent->parent->left != NULL)
-			return (node->parent->parent->left);
-	}
-	return (NULL);
+	/* Sinon, l'oncle est à gauche du grand-parent */
+	return (node->parent->parent->left);
 }
-
